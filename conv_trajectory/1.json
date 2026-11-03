@@ -1,0 +1,359 @@
+[
+  {
+    "role": "user",
+    "labels": ["其他"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["其他"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息", "认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["合理的请求"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["表达困惑"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["防卫个人观点"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息", "扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["自我批评或无望"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["合理的请求"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息", "认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["防卫个人观点"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["表达困惑"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可", "扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["重构（重构观点或行为改变）"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["自我批评或无望"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["重构（重构观点或行为改变）"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["合理的请求"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可", "扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["重构（重构观点或行为改变）"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["提供信息"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["重构（重构观点或行为改变）"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["合理的请求"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可", "扩展"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["重构（重构观点或行为改变）"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["认可"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["其他"]
+  },
+  {
+    "role": "assistant"
+  },
+  {
+    "role": "user",
+    "labels": ["其他"]
+  },
+  {
+    "role": "assistant"
+  }
+]

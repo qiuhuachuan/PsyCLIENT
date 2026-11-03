@@ -205,3 +205,20 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+.vscode
+
+# Local counseling practice records
+out/*.sqlite3*
+
+client_profile/*.txt
+!client_profile/1.txt
+!client_profile/2.txt
+!client_profile/3.txt
+!client_profile/4.txt
+!client_profile/5.txt
+!client_profile/6.txt
+!client_profile/7.txt
+!client_profile/8.txt
+!client_profile/9.txt
+!client_profile/10.txt
