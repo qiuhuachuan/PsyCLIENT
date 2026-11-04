@@ -74,6 +74,29 @@ python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 
 当前模型模式沿用 `llm_api.py` 中的 `deepseek-flash`；实际可用性取决于所配置接口及账户的模型权限。请求超时为 **45 秒**，不自动重试；调用失败时保留前端输入，不保存半轮对话。
 
+## Docker 一键部署（7007 端口）
+
+先安装并启动 Docker，安装支持 `--wait-timeout` 的 Docker Compose 插件。Ubuntu 等 Linux 系统或 macOS 下，确保已配置的 `DEEPSEEK_API_KEY` 已导出到当前终端环境，然后在项目目录运行：
+
+```bash
+./deploy.sh
+```
+
+脚本直接读取当前进程继承的系统环境变量，将密钥注入运行容器，不读取项目 `.env` 文件，也不把密钥写入镜像、文件或命令行参数。若变量缺失或为空，会在构建前报错；无需模型时可运行 `./deploy.sh --demo`。
+
+如果刚修改 `~/.bashrc`，请在当前终端执行 `source ~/.bashrc`（配置项需使用 `export DEEPSEEK_API_KEY=...`）；修改 `/etc/environment` 后请重新登录。脚本不会自动加载系统配置文件。若需要通过 `sudo` 部署，可在 sudo 策略允许时运行 `sudo --preserve-env=DEEPSEEK_API_KEY ./deploy.sh`，避免普通 `sudo` 丢弃密钥变量。定时任务或 systemd 部署也需将该变量传入部署进程。
+
+部署成功后访问 [http://localhost:7007](http://localhost:7007)，API 文档位于 [http://localhost:7007/docs](http://localhost:7007/docs)。远程部署时将 `localhost` 替换为服务器地址；宿主机和容器端口均为 **7007**。
+
+脚本会检查 Docker、构建镜像、在后台启动服务，并等待健康检查通过。更新代码或密钥后再次执行 `./deploy.sh` 即可重新部署。容器配置了自动重启，会话数据库保存在宿主机 `out/sessions.sqlite3`，重建容器不会删除数据。请使用同一宿主机用户运行脚本，以保持数据目录权限一致。
+
+```bash
+# 以下命令在项目目录执行
+docker compose -p psyclient logs -f psyclient  # 查看日志
+docker compose -p psyclient ps                # 查看状态
+docker compose -p psyclient down              # 停止并移除容器，保留 out/ 数据
+```
+
 ## 使用流程
 
 1. 浏览或检索档案，选择要练习的模拟来访者。
@@ -107,7 +130,9 @@ conv_trajectory/            # 对话行为轨迹
 out/
     sessions.sqlite3        # 运行时自动生成的会话数据库
 requirements.txt            # Python 依赖
-.env.example                # 环境变量示例
+deploy.sh                   # 读取系统环境变量，一键部署到 7007 端口
+Dockerfile                  # 应用镜像定义
+compose.yaml                # 容器、端口与数据持久化配置
 tests/test_app.py           # 接口与适配层测试
 ```
 

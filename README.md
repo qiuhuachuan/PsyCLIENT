@@ -76,6 +76,29 @@ python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 
 Model mode currently uses `deepseek-flash` as configured in `llm_api.py`; availability depends on the configured API endpoint and your account's model access. Requests time out after **45 seconds**, with no automatic retries. If a request fails, the frontend retains your input and no incomplete conversation turn is saved.
 
+## Docker Deployment (Port 7007)
+
+Install and start Docker with the Docker Compose plugin supporting `--wait-timeout`. On Ubuntu, other Linux systems, or macOS, ensure your configured `DEEPSEEK_API_KEY` is exported into the current terminal environment, then run from the project directory:
+
+```bash
+./deploy.sh
+```
+
+The script reads the inherited host environment and injects the key into the running container. It does not read the project's `.env` file or write the key into the image, files, or command-line arguments. A missing or empty key stops deployment before building. For demo mode without a key, run `./deploy.sh --demo`.
+
+After changing `~/.bashrc`, run `source ~/.bashrc` in your terminal (the setting must use `export DEEPSEEK_API_KEY=...`); after changing `/etc/environment`, log in again. The script does not automatically source system configuration files. If deployment requires `sudo`, use `sudo --preserve-env=DEEPSEEK_API_KEY ./deploy.sh` when permitted by your sudo policy, since ordinary `sudo` may discard the variable. Scheduled tasks and systemd deployments must also pass the variable to the deployment process.
+
+Open [http://localhost:7007](http://localhost:7007) or [API documentation](http://localhost:7007/docs). For a remote deployment, replace `localhost` with the server address. Both host and container use port **7007**.
+
+The script checks Docker, builds the image, starts the service in the background, and waits for its health check. Run `./deploy.sh` again after updating code or credentials. The container restarts automatically, and the database persists at `out/sessions.sqlite3` on the host across container replacements. Run the script as the same host user to keep data directory permissions consistent.
+
+```bash
+# Run these commands from the project directory
+docker compose -p psyclient logs -f psyclient  # View logs
+docker compose -p psyclient ps                # Check status
+docker compose -p psyclient down              # Remove containers; keep out/ data
+```
+
 ## Usage
 
 1. Browse or search profiles and select a simulated client to practice with.
@@ -109,7 +132,9 @@ conv_trajectory/            # Conversational behavior trajectories
 out/
     sessions.sqlite3        # Session database, automatically created at runtime
 requirements.txt            # Python dependencies
-.env.example                # Example environment variables
+deploy.sh                   # Deploy on port 7007 using the host environment
+Dockerfile                  # Application image definition
+compose.yaml                # Container, port, and persistent storage settings
 tests/test_app.py           # API and adapter-layer tests
 ```
 

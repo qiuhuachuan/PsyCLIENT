@@ -1,0 +1,19 @@
+services:
+  psyclient:
+    build:
+      context: .
+    restart: unless-stopped
+    user: "${PSYCLIENT_UID:-1000}:${PSYCLIENT_GID:-1000}"
+    ports:
+      - "7007:7007"
+    environment:
+      # deploy.sh supplies this from the host process environment at runtime.
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      PSYCLIENT_DB: /app/out/sessions.sqlite3
+    volumes:
+      - ./out:/app/out
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
