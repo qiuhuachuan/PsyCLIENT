@@ -6,7 +6,7 @@
 
 https://aclanthology.org/2026.emnlp-main.45.pdf
 
-[简体中文](README-zh.md)
+[简体中文[Chinese Version]](README-zh.md)
 
 **PsyCLIENT** is a framework for simulating mental health counseling clients through conversational trajectory modeling. It combines client profiles, dialogue histories, per-turn target behaviors, and reference content to generate Chinese-language counseling interactions with consistent backgrounds and diverse behaviors. It supports counseling skills practice, counseling-dialogue synthesis, and interactive evaluation of automated counseling systems.
 
@@ -86,10 +86,10 @@ Model mode currently uses `deepseek-flash` as configured in `llm_api.py`; availa
 
 ## Configuration and Data Storage
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `DEEPSEEK_API_KEY` | Not set | Server-side API key required for model mode; not needed for demo mode |
-| `PSYCLIENT_DB` | `out/sessions.sqlite3` | Path to the SQLite database |
+| Setting            | Default                | Description                                                           |
+| ------------------ | ---------------------- | --------------------------------------------------------------------- |
+| `DEEPSEEK_API_KEY` | Not set                | Server-side API key required for model mode; not needed for demo mode |
+| `PSYCLIENT_DB`     | `out/sessions.sqlite3` | Path to the SQLite database                                           |
 
 Conversations, trajectory labels, session states, and notes are stored in a server-side SQLite database. Browser `localStorage` stores only the ID of the most recently opened session. The database file is included in `.gitignore`.
 
