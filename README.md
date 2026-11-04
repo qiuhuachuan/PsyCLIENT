@@ -6,29 +6,31 @@
 
 https://aclanthology.org/2026.emnlp-main.45.pdf
 
-**PsyCLIENT** 是一个通过对话轨迹建模实现心理咨询来访者模拟的框架。它结合来访者档案、对话历史、逐轮目标行为与参考内容，生成具有背景一致性和多样行为表现的中文咨询互动，支持咨询技能练习、咨询对话合成与自动化咨询系统的交互式评估。
+[简体中文](README-zh.md)
 
-本项目提供 **PsyCLIENT-CP** 中文来访者档案，以及基于 **FastAPI + Vue 3** 的「虚拟来访者咨询练习室」。使用者扮演咨询师，与模拟来访者进行多轮对话。
+**PsyCLIENT** is a framework for simulating mental health counseling clients through conversational trajectory modeling. It combines client profiles, dialogue histories, per-turn target behaviors, and reference content to generate Chinese-language counseling interactions with consistent backgrounds and diverse behaviors. It supports counseling skills practice, counseling-dialogue synthesis, and interactive evaluation of automated counseling systems.
 
-> 当前网页应用面向本机单用户训练。模拟来访者及其对话用于训练与研究，不构成心理诊断、治疗建议或真实来访者评估结果。
+This project provides **PsyCLIENT-CP**, a collection of Chinese client profiles, and a **Virtual Client Counseling Practice Room** built with **FastAPI + Vue 3**. Users take the role of a counselor and engage in multi-turn conversations with simulated clients.
 
-## 虚拟来访者咨询练习室
+> The current web application is intended for local, single-user practice. The simulated clients and their conversations are for training and research purposes; they do not constitute psychological diagnoses, treatment recommendations, or assessments of real clients.
 
-采用暖白与鼠尾草绿配色的三栏工作台，适配桌面和移动端。前端由 FastAPI 同源托管，Vue **3.5.13** 已放入本地静态目录，**无需 Node.js、前端构建或在线 CDN**。
+## Virtual Client Counseling Practice Room
 
-- **档案浏览：** 检索 120 份来访者档案，查看主诉、职业和完整背景。
-- **轨迹选择：** 选择对话行为轨迹，启动演示或模型会话。
-- **多轮练习：** 支持中文输入法组合输入；Enter 发送，Shift + Enter 换行。
-- **会话管理：** 查看历史记录、结束和恢复练习。
-- **笔记记录：** 手动保存；切换会话和导出前自动保存；关闭页面前提示未保存内容。
-- **数据导出：** 将笔记、模式、对话和行为标签导出为 JSON。
-- **目标行为展示：** 可选择显示预设目标行为，辅助理解练习设置。
+The application features a three-column workspace in warm white and sage green, with a responsive layout for desktop and mobile devices. FastAPI serves the frontend from the same origin, and Vue **3.5.13** is bundled in the local static directory. **No Node.js, frontend build step, or online CDN is required.**
 
-## 快速启动
+- **Profile browsing:** Search 120 client profiles and view their presenting concerns, occupations, and full backgrounds.
+- **Trajectory selection:** Select a conversational behavior trajectory and start a demo or model-powered session.
+- **Multi-turn practice:** Supports Chinese input method composition; press Enter to send and Shift + Enter to insert a line break.
+- **Session management:** View conversation history, end sessions, and resume practice.
+- **Practice notes:** Save notes manually, with automatic saving before switching sessions or exporting and a warning about unsaved changes before leaving the page.
+- **Data export:** Export notes, session mode, conversations, and behavior labels as JSON.
+- **Target behavior display:** Optionally show predefined target behaviors to better understand the practice setup.
 
-### 1. 获取代码并安装依赖
+## Quick Start
 
-需要 **Python 3.10 或以上版本**。以下命令适用于 macOS / Linux：
+### 1. Clone the Repository and Install Dependencies
+
+Requires **Python 3.10 or later**. On macOS / Linux:
 
 ```bash
 git clone https://github.com/qiuhuachuan/PsyCLIENT.git
@@ -39,7 +41,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Windows PowerShell 可使用：
+On Windows PowerShell, use:
 
 ```powershell
 python -m venv .venv
@@ -47,73 +49,73 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. 启动服务
+### 2. Start the Server
 
 ```bash
 python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-- 练习室：[http://127.0.0.1:8000](http://127.0.0.1:8000)
-- API 文档：[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- Practice room: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-### 3. 启用模型模式（可选）
+### 3. Enable Model Mode (Optional)
 
-在启动服务的终端设置密钥：
+Set your API key in the terminal used to start the server:
 
 ```bash
-export DEEPSEEK_API_KEY='你的密钥'
+export DEEPSEEK_API_KEY='your-api-key'
 python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Windows PowerShell：
+On Windows PowerShell:
 
 ```powershell
-$env:DEEPSEEK_API_KEY = '你的密钥'
+$env:DEEPSEEK_API_KEY = 'your-api-key'
 python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-当前模型模式沿用 `llm_api.py` 中的 `deepseek-flash`；实际可用性取决于所配置接口及账户的模型权限。请求超时为 **45 秒**，不自动重试；调用失败时保留前端输入，不保存半轮对话。
+Model mode currently uses `deepseek-flash` as configured in `llm_api.py`; availability depends on the configured API endpoint and your account's model access. Requests time out after **45 seconds**, with no automatic retries. If a request fails, the frontend retains your input and no incomplete conversation turn is saved.
 
-## 使用流程
+## Usage
 
-1. 浏览或检索档案，选择要练习的模拟来访者。
-2. 选择行为轨迹与会话模式，创建练习。
-3. 以咨询师身份发送消息，与模拟来访者对话。
-4. 按需显示目标行为，并记录练习笔记。
-5. 结束练习或之后恢复；导出 JSON 用于个人复盘或经适当设计的研究分析。
+1. Browse or search profiles and select a simulated client to practice with.
+2. Choose a behavior trajectory and session mode, then create a practice session.
+3. Send messages as the counselor and converse with the simulated client.
+4. Display target behaviors as needed and take practice notes.
+5. End the session or resume it later; export JSON for personal review or appropriately designed research analysis.
 
-## 配置与数据存储
+## Configuration and Data Storage
 
-| 配置项             | 默认值                 | 说明                                     |
-| ------------------ | ---------------------- | ---------------------------------------- |
-| `DEEPSEEK_API_KEY` | 未设置                 | 模型模式所需的服务端密钥；演示模式不需要 |
-| `PSYCLIENT_DB`     | `out/sessions.sqlite3` | SQLite 数据库路径                        |
+| Setting | Default | Description |
+| --- | --- | --- |
+| `DEEPSEEK_API_KEY` | Not set | Server-side API key required for model mode; not needed for demo mode |
+| `PSYCLIENT_DB` | `out/sessions.sqlite3` | Path to the SQLite database |
 
-对话、轨迹标签、会话状态和笔记保存在服务端 SQLite 中。浏览器 `localStorage` 仅记录最近打开的会话 ID。数据库文件已加入 `.gitignore`。
+Conversations, trajectory labels, session states, and notes are stored in a server-side SQLite database. Browser `localStorage` stores only the ID of the most recently opened session. The database file is included in `.gitignore`.
 
-## 代码结构
+## Project Structure
 
 ```text
-app.py                      # FastAPI 路由、展示字段整理、SQLite 与角色转换
-index.htm                   # Vue 单页模板
+app.py                      # FastAPI routes, display-field preparation, SQLite, and role conversion
+index.htm                   # Vue single-page template
 static/
-    app.js                  # 前端状态、交互与 API 调用
-    style.css               # 响应式页面样式
-    vue.global.prod.js      # 本地 Vue 3.5.13
-PsyCLIENT.py                # 来访者档案/轨迹读取、行为选择、提示词与回复生成
-llm_api.py                  # DeepSeek 模型接口
-client_profile/             # 来访者档案
-conv_trajectory/            # 对话行为轨迹
+    app.js                  # Frontend state, interactions, and API calls
+    style.css               # Responsive page styles
+    vue.global.prod.js      # Bundled Vue 3.5.13
+PsyCLIENT.py                # Profile/trajectory loading, behavior selection, prompts, and response generation
+llm_api.py                  # DeepSeek model interface
+client_profile/             # Client profiles
+conv_trajectory/            # Conversational behavior trajectories
 out/
-    sessions.sqlite3        # 运行时自动生成的会话数据库
-requirements.txt            # Python 依赖
-.env.example                # 环境变量示例
-tests/test_app.py           # 接口与适配层测试
+    sessions.sqlite3        # Session database, automatically created at runtime
+requirements.txt            # Python dependencies
+.env.example                # Example environment variables
+tests/test_app.py           # API and adapter-layer tests
 ```
 
-## 引用
+## Citation
 
-如果本项目对你的研究有帮助，请引用：
+If this project is useful for your research, please cite:
 
 ```bibtex
 @inproceedings{qiu-etal-2026-client,
@@ -141,8 +143,8 @@ tests/test_app.py           # 接口与适配层测试
 }
 ```
 
-## 联系
+## Contact
 
-问题反馈与功能建议请提交至 [GitHub Issues](https://github.com/qiuhuachuan/PsyCLIENT/issues)。
+Please submit bug reports and feature requests through [GitHub Issues](https://github.com/qiuhuachuan/PsyCLIENT/issues).
 
-论文相关联系：Huachuan Qiu — [qiuhuachuan@westlake.edu.cn](mailto:qiuhuachuan@westlake.edu.cn)。
+For questions about the paper, contact Huachuan Qiu at [qiuhuachuan@westlake.edu.cn](mailto:qiuhuachuan@westlake.edu.cn).
